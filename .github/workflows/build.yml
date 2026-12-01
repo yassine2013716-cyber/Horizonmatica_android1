@@ -1,0 +1,39 @@
+name: Build Horizonmatica Android
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust & Android Target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Build for Android ARM64
+        run: cargo ndk -t arm64-v8a build --release
+
+      - name: Package .hnmod
+        run: |
+          mkdir -p out
+          cp target/aarch64-linux-android/release/*.so out/ || true
+          cp horizon-mod.toml out/ || true
+          cp -r assets out/ || true
+          cd out && zip -r ../horizonmatica-android.hnmod .
+
+      - name: Upload Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizonmatica-android
+          path: horizonmatica-android.hnmod
+          
