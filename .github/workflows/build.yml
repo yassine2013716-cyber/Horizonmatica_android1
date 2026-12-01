@@ -18,6 +18,13 @@ jobs:
           repository: starling-client/starling
           path: .horizon/sdk/api
 
+      - name: Auto-Patch Legacy API
+        run: |
+          sed -i 's/CommandSender, //g' src/completion.rs
+          sed -i 's/_sender: Option<&CommandSender>, //g' src/completion.rs
+          sed -i 's/let _ = self.draw.push_clip/\/\/ let _ = self.draw.push_clip/g' src/ui.rs
+          sed -i 's/let _ = self.draw.pop_clip/\/\/ let _ = self.draw.pop_clip/g' src/ui.rs
+
       - name: Install Rust & Android Target
         uses: dtolnay/rust-toolchain@stable
         with:
