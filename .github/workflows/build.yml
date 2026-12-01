@@ -12,12 +12,12 @@ jobs:
       - name: Checkout Mod Code
         uses: actions/checkout@v4
 
-      - name: Fetch Horizon SDK (horizon-mod-api)
+      - name: Fetch Horizon SDK
         run: |
-          mkdir -p .horizon
+          mkdir -p .horizon/sdk/api
           git clone --depth 1 https://github.com temp_horizon
+          find temp_horizon -maxdepth 3
           if [ -d "temp_horizon/crates" ]; then
-            mkdir -p .horizon/sdk/api
             cp -r temp_horizon/crates .horizon/sdk/api/
           fi
           rm -rf temp_horizon
