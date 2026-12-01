@@ -9,8 +9,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Mod Code
         uses: actions/checkout@v4
+
+      - name: Fetch Horizon SDK (horizon-mod-api)
+        run: |
+          mkdir -p .horizon
+          git clone --depth 1 https://github.com temp_horizon
+          if [ -d "temp_horizon/crates" ]; then
+            mkdir -p .horizon/sdk/api
+            cp -r temp_horizon/crates .horizon/sdk/api/
+          fi
+          rm -rf temp_horizon
 
       - name: Install Rust & Android Target
         uses: dtolnay/rust-toolchain@stable
