@@ -12,32 +12,19 @@ jobs:
       - name: Checkout Mod Code
         uses: actions/checkout@v4
 
-      - name: Checkout Horizon Source
+      - name: Checkout Horizon SDK
         uses: actions/checkout@v4
         with:
           repository: starling-client/starling
-          path: temp_horizon
+          path: .horizon/sdk/api
 
       - name: Install Rust & Android Target
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
 
-      - name: Install cargo-ndk and cargo-horizon-mod
-        run: |
-          cargo install cargo-ndk
-          cargo install --path temp_horizon/crates/cargo-horizon-mod
-
-      - name: Fetch Horizon SDK via cargo-horizon-mod
-        run: |
-          cargo horizon-mod check || true
-          if [ ! -d ".horizon/sdk/api/crates/horizon-mod-api" ]; then
-            mkdir -p .horizon/sdk/api/crates
-            if [ -d "temp_horizon/crates/horizon-mod-api" ]; then
-              cp -r temp_horizon/crates/horizon-mod-api .horizon/sdk/api/crates/
-            fi
-          fi
-          rm -rf temp_horizon
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
 
       - name: Build for Android ARM64
         run: cargo ndk -t arm64-v8a build --release
