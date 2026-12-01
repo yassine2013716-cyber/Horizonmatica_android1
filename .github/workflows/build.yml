@@ -39,7 +39,12 @@ jobs:
       - name: Package .hnmod
         run: |
           mkdir -p out
-          cp target/aarch64-linux-android/release/*.so out/ || true
+          find target -name "*.so" -exec cp {} out/ \;
+          ls -lh out/
+          if [ -z "$(ls -A out/*.so 2>/dev/null)" ]; then
+            echo "ERROR: No .so file was built!"
+            exit 1
+          fi
           cp horizon-mod.toml out/ || true
           cp -r assets out/ || true
           cd out && zip -r ../horizonmatica-android.hnmod .
