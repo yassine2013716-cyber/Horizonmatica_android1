@@ -12,10 +12,15 @@ jobs:
       - name: Checkout Mod Code
         uses: actions/checkout@v4
 
-      - name: Fetch Horizon SDK
+      - name: Checkout Horizon SDK
+        uses: actions/checkout@v4
+        with:
+          repository: GoyDevv/Horizon-Android
+          path: temp_horizon
+
+      - name: Setup SDK Files
         run: |
           mkdir -p .horizon/sdk/api
-          git clone --depth 1 https://github.com temp_horizon
           find temp_horizon -maxdepth 3
           if [ -d "temp_horizon/crates" ]; then
             cp -r temp_horizon/crates .horizon/sdk/api/
